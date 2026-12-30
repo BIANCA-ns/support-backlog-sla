@@ -1,0 +1,6 @@
+ord,rule,met,eligible
+1,Headline: all tickets received,780,1200
+2,"Mature tickets only: resolved, or open past 24 business hours",780,1144
+3,Resolved tickets only (biased: hides the open queue),780,944
+4,First resolution instead of final (ignores reopens),785,1200
+5,Calendar hours instead of business hours,616,1200

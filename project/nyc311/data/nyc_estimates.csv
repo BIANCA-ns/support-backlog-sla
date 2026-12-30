@@ -1,0 +1,9 @@
+agency,days,closed_requests_only_pct,with_open_requests_pct,actual_pct
+DOT,3,59.5,44.4,44.6
+DOT,7,77.9,60.1,59.7
+DOT,14,96.1,79.0,79.6
+DOT,21,98.9,84.0,84.6
+DPR,3,71.2,27.0,27.0
+DPR,7,84.4,33.1,33.3
+DPR,14,94.4,39.2,39.2
+DPR,21,99.2,43.9,42.8

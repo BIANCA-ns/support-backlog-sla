@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is the line getting longer?</title>
+<style>
+:root{--ink:#0e3336;--frame:#0f4347;--tab:#1b5a5e;--card:#f6faf9;--mid:#23777b;--pale:#bbd6d3;--tint:#ddebe9;--red:#d8432b;--grey:#55706f;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:var(--frame)}
+body{color:#fff;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;min-height:100vh}
+main{max-width:1300px;margin:auto;padding:22px 20px 24px 34px;display:grid;grid-template-columns:minmax(0,1fr) 80px;column-gap:20px}
+header{grid-column:1;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin-bottom:18px}
+h1{font-size:30px;margin:0;line-height:1.15;text-wrap:balance}[hidden]{display:none!important}
+select{background:var(--tab);color:#fff;border:0;border-radius:22px;padding:11px 16px;font:700 16px Arial,sans-serif;min-width:140px;min-height:44px;cursor:pointer}
+#pages{grid-column:1;min-width:0}.page{display:grid;gap:20px}.p0{grid-template-columns:726fr 400fr}.p1{grid-template-columns:606fr 520fr}.p2{grid-template-columns:726fr 400fr}
+.sum{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:14px}
+.sum b{font-size:34px;width:22px;text-align:center}.sum b:first-child{display:none}
+.col{display:grid;gap:20px;align-content:space-between}
+.card{background:var(--card);border-radius:20px;overflow:hidden;min-width:0}svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink)}svg .g{fill:var(--grey)}svg .w{fill:#fff}svg .r{fill:var(--red)}svg .t{fill:var(--mid)}.b{font-weight:700}.m{text-anchor:middle}.e{text-anchor:end}
+h2{font-size:18px;margin:0 0 -4px}
+.go{cursor:pointer}[data-tip]{outline:none}[data-tip]:focus-visible .f,.go:focus-visible .f{stroke:var(--ink);stroke-width:3}.go:focus{outline:none}
+[data-tip]:hover .h{opacity:.8}.mv{transition:all .5s cubic-bezier(.3,.8,.3,1)}
+nav{grid-column:2;grid-row:2;display:grid;gap:12px;align-content:start}
+nav button{height:92px;border:0;border-radius:0 16px 16px 0;background:var(--tab);color:#d6e8e6;font:700 15px Arial,sans-serif;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:10px;transition:background .2s}
+nav button[aria-current=page]{background:var(--card);color:var(--ink)}nav button:hover:not([aria-current]){background:#256a6f}nav svg{width:28px;height:28px}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer{grid-column:1/-1;color:var(--pale);font-size:13px;margin-top:18px}
+#tip{position:fixed;background:var(--ink);color:#fff;font-size:14px;line-height:1.45;padding:9px 13px;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:pre-line;z-index:3;max-width:250px;box-shadow:0 4px 18px #0005}
+@media(max-width:900px){main{display:block;padding:16px 14px 100px}h1{font-size:24px}.p0,.p1,.p2{grid-template-columns:minmax(0,1fr)}.page,.col{gap:14px}
+.sum{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:10px}.sum b{font-size:26px;width:16px}.sum b:first-child{display:block}
+.card.w{overflow-x:auto}.card.w svg{min-width:600px}
+nav{position:fixed;left:0;right:0;bottom:0;grid-template-columns:repeat(3,1fr);gap:0;background:var(--tab);z-index:2;box-shadow:0 -4px 18px #0004}
+nav button{height:64px;border-radius:0;gap:4px;font-size:14px}nav svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.mv,nav button{transition:none}}
+@media(max-width:600px){svg .big{font-size:27px}svg .mo{font-size:24px}}
+</style></head><body><main>
+<header><h1 id="title"></h1><select id="month" aria-label="Month"></select></header>
+<div id="pages"></div><nav aria-label="Pages"></nav>
+<footer>/*FOOT*/</footer>
+</main><div id="tip" role="status"></div>
+<script>
+const D=/*DATA*/;
+const $=s=>document.querySelector(s),INK="#0e3336",CARD="#f6faf9",MID="#23777b",PALE="#bbd6d3",TINT="#ddebe9",RED="#d8432b",TEAL="#0b8a7e";
+const num=v=>v.toLocaleString("en-US"),signed=v=>v>0?"+"+v:v<0?"−"+-v:"0",half=(a,b)=>Math.round(100*a/b+1e-6),names=Object.keys(D.months),short=m=>m.slice(0,3);
+const esc=s=>s.replace(/&/g,"&amp;"),t=(x,y,s,z=14,c="",a="")=>`<text x="${x}" y="${y}" font-size="${z}" class="${c}" ${a}>${esc(String(s))}</text>`;
+const rect=(x,y,w,h,r,f,a="")=>`<rect x="${x}" y="${y}" width="${Math.max(w,0)}" height="${h}" rx="${r}" fill="${f}" ${a}/>`;
+const tip=(s,b,a="")=>`<g data-tip="${esc(s)}" tabindex="0" role="img" aria-label="${esc(s).replace(/\n/g,". ")}" ${a}>${b}</g>`;
+// each card keeps the coordinates of the 1300 x 760 design, so the drawing matches the Tableau page
+const card=(x,y,w,h,b,label,cls="")=>`<section class="card ${cls}"><svg viewBox="${x} ${y} ${w} ${h}" role="group" aria-label="${label}">${b}</svg></section>`;
+const stub=(x,y,w,h,c,n=11,r=16)=>{const m=y+h/2;return `<path d="M${x+r} ${y}H${x+w-r}a${r} ${r} 0 0 1 ${r} ${r}V${m-n}a${n} ${n} 0 0 0 0 ${2*n}V${y+h-r}a${r} ${r} 0 0 1 -${r} ${r}H${x+r}a${r} ${r} 0 0 1 -${r} -${r}V${m+n}a${n} ${n} 0 0 0 0 -${2*n}V${y+r}a${r} ${r} 0 0 1 ${r} -${r}z" fill="${c}"/>`};
+const mini=(x,y,w,h,c)=>stub(x,y,w,h,c,h*.19,2);
+const headset=(x,y,c)=>`<g transform="translate(${x} ${y})" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><path d="M2.500 10V8.500a6 6 0 0 1 12 0V10"/><path d="M2.500 9.500v3.500M14.500 9.500v3.500" stroke-width="4"/><path d="M14.500 14q-.5 2.500-4.500 2.500" stroke-width="1.600"/></g>`;
+const path=p=>"M"+p.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L");
+let now=names.at(-1),plan="Today";
+
+function queue(){
+  const m=D.months[now],q=[[m.open,"already waiting"],[m.came,"came in"],[m.solved,"solved"],[m.close,"still open"]];
+  const sum=q.map(([v,l],i)=>`<b aria-hidden="true">${["","+","−","="][i]}</b><svg viewBox="0 0 250 140" role="img" aria-label="${num(v)} ${l}">${stub(0,0,250,140,i==3?RED:CARD)}${t(125,76,num(v),54,"b m"+(i==3?" w":""))}${t(125,110,l,18,"m"+(i==3?" w":""))}</svg>`).join("");
+  // the line starts on the last day before April, so each month begins at its opening backlog
+  const L=[D.start,...D.daily],X=i=>66+i/(L.length-1)*610,Y=v=>650-v;let b=t(62,284,"Tickets waiting, day by day",18,"b big"),at=0,over="";
+  names.forEach((n,k)=>{const a=at,z=at+D.days[k];at=z;const on=n==now,p=[];for(let i=a;i<=z;i++)p.push([X(i),Y(L[i])]);
+    b+=`<g class="go" role="button" tabindex="0" data-month="${n}" data-tip="${n}\n${L[a]} open at the start\n${L[z]} open at the end" aria-label="${n}: ${L[a]} open at the start, ${L[z]} at the end" ${on?'aria-pressed="true"':""}>`+
+      `<rect class="f" x="${X(a)}" y="310" width="${X(z)-X(a)}" height="378" fill="transparent"/><path class="h" d="${path(p)}L${X(z)} 650L${X(a)} 650z" fill="${on?"#efd1cc":PALE}"/><path d="${path(p)}" fill="none" stroke="${on?RED:MID}" stroke-width="${on?4:3}" stroke-linejoin="round"/>${t((X(a)+X(z))/2,678,short(n),15,"m mo "+(on?"b":"g"))}</g>`;
+    if(on)over=[[a,MID,20,"t"],[z,RED,24,"r"]].map(([i,c,s,cl])=>`<circle cx="${X(i)}" cy="${Y(L[i])}" r="7" fill="${c}" stroke="${CARD}" stroke-width="3"/>`+t(X(i)+(i==L.length-1?14:0),(i==L.length-1?Y(L[i])+8:Y(Math.max(...L.slice(Math.max(i-6,0),i+7)))-14),L[i],s,"b "+cl+(i==L.length-1?"":" m"))).join("")});
+  let s=t(808,284,"Are we fast enough?",18,"b");
+  [[m.answered,"answered within 4 hours"],[m.fast,"solved within 24 hours"]].forEach(([v,l],j)=>{const y=312+j*196,p=half(v,m.came),k=Math.round(20*v/m.came);let g=rect(800,y,360,122,8,"transparent",'class="f"');
+    for(let i=0;i<20;i++)g+=mini(808+i%10*35,y+62+Math.floor(i/10)*30,30,23,i<k?MID:PALE);
+    s+=tip(`${num(v)} of ${num(m.came)} tickets\n${l}`,g+t(808,y+42,p+"%",44,"b")+t(918,y+40,l,17))});
+  s+=t(808,658,`Leave out open tickets and it looks like ${half(m.fast,m.cohort_solved)}%`,14,"g");
+  return `<div class="sum">${sum}</div>`+card(34,244,726,462,b+`<g pointer-events="none">${over}</g>`,"Open tickets by day","")+card(780,244,400,462,s,"Service targets")}
+
+function cause(){
+  const m=D.months[now];let b=t(62,124,"Each mark is one open ticket",18,"b big")+mini(62,142,20,15,PALE)+t(90,155,"open when the month began",14,"g")+mini(288,142,20,15,RED)+t(316,155,"net increase",14,"g");
+  D.teams.forEach((n,i)=>{const y=[186,445,578][i],[o,c]=m.teams[i];let g="";for(let q=0;q<c;q++)g+=mini(62+q%25*22,y+42+Math.floor(q/25)*21,19,16,q<o?PALE:RED);
+    b+=tip(`${n}\n${o} when the month began\n${c} when it ended`,rect(54,y-4,566,Math.max(1,Math.ceil(c/25))*21+50,8,"transparent",'class="f"')+t(62,y+26,n,20,"b")+t(612,y+27,c,28,"b e")+t(604-16*String(c).length,y+26,signed(c-o),18,"b e "+(c>o?"r":"g"))+g)});
+  const one=card(34,84,606,622,b,"Open tickets by team");
+  b=t(688,124,"Payroll exports lead the pile",18,"b");const k=250/146;
+  D.topics.forEach((n,i)=>{const y=146+i*37,[o,c]=m.topics[i],a=Math.min(o,c);b+=tip(`${n}\n${o} when the month began\n${c} when it ended`,rect(670,y-5,500,34,6,"transparent",'class="f"')+t(850,y+18,n,15,"e")+rect(864,y,a*k,24,5,PALE)+(c>o?rect(866+o*k,y,(c-o)*k,24,5,RED):"")+t(876+c*k,y+19,signed(c-o),17,"b"))});
+  const two=card(660,84,520,300,b,"Open tickets by topic");
+  b=t(688,444,"Same 3 agents, far more tickets",18,"b")+t(688,466,"Integrations, per month",14,"g");
+  const X=i=>704+i*71,Y=v=>664-(v-180)/170*172,A=D.came.map((v,i)=>[X(i),Y(v)]),B=D.solved.map((v,i)=>[X(i),Y(v)]);
+  b+=`<path d="${path(A)}L${path([...B].reverse()).slice(1)}z" fill="#efd1cc"/><path d="${path(A)}" fill="none" stroke="${INK}" stroke-width="3.5"/><path d="${path(B)}" fill="none" stroke="${MID}" stroke-width="3.5"/>`;
+  [[A,D.came,"came in",""],[B,D.solved,"solved","t"]].forEach(([p,v,l,c])=>b+=`<circle cx="${p[5][0]}" cy="${p[5][1]}" r="6" fill="${c?MID:INK}"/>`+t(p[5][0]+14,p[5][1]+6,v[5],20,"b "+c)+t(p[5][0]+54,p[5][1]+5,l,14,c));
+  b+=t(X(0),A[0][1]-14,D.came[0],16,"b m");
+  names.forEach((n,i)=>b+=tip(`${n}\n${D.came[i]} came in\n${D.solved[i]} solved`,rect(X(i)-34,480,68,214,8,"transparent",'class="f"')+t(X(i),690,short(n),14,"m "+(n==now?"b":"g"))));
+  return one+`<div class="col">${two}${card(660,404,520,302,b,"Integrations tickets that came in and were solved")}</div>`}
+
+function planPage(){
+  const after=plan!="Today",ag=D.plans[plan],base=D.plans.Today,top=Math.max(...D.per_hour);
+  let b=t(62,124,after?"Two agents start four hours earlier":"Tickets peak in the morning. Agents peak after noon.",18,"b")+rect(62,142,250,36,18,TINT)+rect(after?176:62,142,after?136:114,36,18,INK,'class="mv" id="knob"');
+  [["Today",62,114,119],["After the move",176,136,244]].forEach(([n,x,w,c])=>b+=`<g class="go" role="button" tabindex="0" data-plan="${n}" aria-pressed="${n==plan}"><rect class="f" x="${x}" y="142" width="${w}" height="36" rx="18" fill="transparent"/>${t(c,166,n,15,"b m"+(n==plan?" w":""))}</g>`);
+  ["Morning","Early afternoon","Evening"].forEach((n,i)=>{const x=62+i*224,w=i?"":" w";b+=rect(x,194,214,66,14,i?TINT:INK)+t(x+16,238,D.load[plan][i].toFixed(1),32,"b"+w)+t(x+70,222,n,14,"b"+w)+t(x+70,241,"per agent, every hour",12.5,w)});
+  b+=t(62,286,"New tickets per hour",14,"g");
+  D.per_hour.forEach((v,i)=>{const x=68+i*56,h=v/top*122,hr=`${(i+7)%12+1} ${i<4?"AM":"PM"}`;let g=rect(x-8,300,54,340,8,"transparent",'class="f"')+rect(x,452-h,38,h,7,i<4?MID:PALE,'class="h"')+t(x+19,445-h,v.toFixed(1),14,"b m")+t(x+19,474,hr,13,"g m");
+    for(let q=0;q<ag[i];q++)g+=headset(x+q%2*20,490+Math.floor(q/2)*30,q>=base[i]?TEAL:INK);
+    b+=tip(`${hr}\n${v.toFixed(1)} new tickets\n${ag[i]} agents on shift`,g)});
+  b+=t(62,668,"Agents on shift",14,"g")+(after?headset(172,654,TEAL)+t(196,668,"moved",14,"b",`style="fill:${TEAL}"`):"");
+  const one=card(34,84,726,622,b,"New tickets and agents by hour","w"),w=344*D.hold/(D.hold+D.clear);
+  b=t(808,124,"Two extra agents, 3 months",18,"b")+rect(808,146,w-2,56,12,INK)+rect(810+w,146,342-w,56,12,RED)+t(824,183,D.hold.toFixed(1),26,"b w")+t(824+w,183,D.clear.toFixed(1),26,"b w")+t(808,230,"stop the growth",15)+t(810+w,230,"clear the pile",15)+t(808,262,"For Integrations only",14,"g");
+  const goals=D.goals.map(([l,u,a,z],i)=>{const c=i==2?" w":"";return `<svg viewBox="0 0 400 118" role="img" aria-label="${l} ${u}: from ${a} to ${z}">${stub(0,0,400,118,i==2?RED:CARD)}${t(32,52,l,17,"b"+c)}${t(32,76,u,15,c)}${t(256,70,a,28,"e"+c)}<path d="M266 60h20m-7-6l7 6l-7 6" fill="none" stroke="${i==2?"#fff":INK}" stroke-width="2.5"/>${t(378,73,z,36,"b e"+c)}</svg>`}).join("");
+  return one+`<div class="col" style="gap:12px">${card(780,84,400,200,b,"Extra agents needed")}<h2>Goals for December 31</h2>${goals}</div>`}
+
+const PAGES=[["Queue","Is the line getting longer?",queue],["Cause","Where does it pile up?",cause],["Plan","How do we shorten it?",planPage]];
+let page=0;
+const draw=()=>$("#pages").innerHTML=`<div class="page p${page}">${PAGES[page][2]()}</div>`;
+$("nav").innerHTML=PAGES.map(([n])=>`<button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${D.icons[n]}</svg>${n}</button>`).join("");
+$("#month").innerHTML=names.map(n=>`<option>${n}</option>`).join("");$("#month").value=now;$("#month").onchange=e=>{now=e.target.value;draw()};
+function go(i){page=i;document.querySelectorAll("nav button").forEach((e,j)=>j==i?e.setAttribute("aria-current","page"):e.removeAttribute("aria-current"));$("#title").textContent=PAGES[i][1];$("#month").hidden=i==2;hide();draw();scrollTo(0,0)}
+function pick(g){const s=g.dataset.month?`[data-month="${g.dataset.month}"]`:`[data-plan="${g.dataset.plan}"]`;if(g.dataset.month)$("#month").value=now=g.dataset.month;else plan=g.dataset.plan;draw();$(s).focus({preventScroll:true})}
+$("#pages").addEventListener("click",e=>{const g=e.target.closest(".go");if(g)pick(g)});
+$("#pages").addEventListener("keydown",e=>{const g=e.target.closest(".go");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();pick(g)}});
+document.querySelectorAll("nav button").forEach((e,i)=>e.onclick=()=>go(i));
+const T=$("#tip"),hide=()=>T.style.opacity=0,show=(e,x,y)=>{T.textContent=e.dataset.tip;const w=T.offsetWidth,h=T.offsetHeight;T.style.left=Math.max(8,Math.min(x+14,innerWidth-w-8))+"px";T.style.top=(y-h-14<8?y+18:y-h-14)+"px";T.style.opacity=1};
+document.addEventListener("pointermove",e=>{const g=e.target.closest?.("[data-tip]");g?show(g,e.clientX,e.clientY):hide()});
+document.addEventListener("focusin",e=>{if(e.target.matches?.("[data-tip]:focus-visible")){const r=e.target.getBoundingClientRect();show(e.target,r.x+r.width/2,r.y)}});document.addEventListener("focusout",hide);
+go(0);
+</script></body></html>

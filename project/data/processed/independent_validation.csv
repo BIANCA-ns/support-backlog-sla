@@ -1,0 +1,8 @@
+metric,sql_result,independent_result,result
+Tickets received,1200.0,1200.0,PASS
+Opening backlog,180.0,180.0,PASS
+Tickets resolved,1080.0,1080.0,PASS
+Closing backlog,300.0,300.0,PASS
+First responses within 4 h,900.0,900.0,PASS
+Resolved within 24 h,780.0,780.0,PASS
+"Median hours to resolve, open tickets included",8.5,8.5,PASS

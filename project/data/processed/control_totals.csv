@@ -1,0 +1,15 @@
+check_name,expected,actual,result
+Tickets received,1200,1200.0,PASS
+Opening backlog,180,180.0,PASS
+Tickets resolved,1080,1080.0,PASS
+Closing backlog,300,300.0,PASS
+Backlog growth,120,120.0,PASS
+First responses within 4 h,900,900.0,PASS
+First-response SLA %,75,75.0,PASS
+Resolved within 24 h,780,780.0,PASS
+Resolution SLA %,65,65.0,PASS
+Closing backlog = tickets without a resolution,300,300.0,PASS
+Closing backlog = event ledger,300,300.0,PASS
+One row per ticket (duplicates left),0,0.0,PASS
+Resolved before created,0,0.0,PASS
+Status and resolution time disagree,0,0.0,PASS

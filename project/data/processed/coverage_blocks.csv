@@ -1,0 +1,5 @@
+block,received,fr_met,fr_sla_pct,agents_on_shift
+8 AM - 12 PM,464,324,69.8,4
+12 PM - 4 PM,320,262,81.9,10
+4 PM - 8 PM,215,169,78.6,6
+Desk closed,201,145,72.1,0

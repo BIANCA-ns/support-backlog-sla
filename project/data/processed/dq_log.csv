@@ -1,0 +1,10 @@
+step,check_name,n,treatment
+1,Rows in the raw export,6414,Starting point
+2,Rows exported twice,27,Removed exact duplicates
+3,Internal test tickets,22,Excluded from every metric
+4,Solved tickets without a resolution time,9,Recovered from the event log
+5,Response time missing although the log has one,14,Recovered from the event log
+6,Response stamped before creation,11,Replaced with the event-log time
+7,Blank assigned team,16,Derived from category
+8,Category or channel spelling variants,200,Standardized labels
+9,Clean customer tickets,6365,One row per ticket

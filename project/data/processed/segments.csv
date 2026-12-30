@@ -1,0 +1,29 @@
+dimension,segment,received,fr_met,fr_sla_pct,res_met,res_sla_pct,open_at_month_end,fr_median_h,fr_p90_h,res_median_h_resolved_only,reopened
+Category,Login & Access,269,244,90.7,230,85.5,21,0.7,4.0,2.5,2
+Category,Payroll Export,236,109,46.2,58,24.6,122,4.3,16.2,22.3,8
+Category,How-To & Setup,215,186,86.5,167,77.7,25,0.9,4.6,3.1,3
+Category,Billing & Invoices,205,182,88.8,171,83.4,16,0.8,4.4,2.4,5
+Category,Mobile App,171,141,82.5,128,74.9,19,1.4,5.3,4.8,3
+Category,Time Clock Sync,104,38,36.5,26,25.0,53,5.2,18.4,23.8,6
+Channel,Email,470,335,71.3,307,65.3,106,1.8,9.5,4.0,9
+Channel,Web Form,315,220,69.8,214,67.9,57,1.6,8.9,3.9,2
+Channel,Chat,257,207,80.5,163,63.4,56,1.4,6.8,4.9,10
+Channel,Phone,158,138,87.3,96,60.8,37,0.9,5.8,3.5,6
+Customer tier,Starter,525,399,76.0,351,66.9,104,1.5,8.2,4.4,15
+Customer tier,Professional,486,358,73.7,297,61.1,114,1.5,8.8,4.2,9
+Customer tier,Enterprise,189,143,75.7,132,69.8,38,1.4,8.1,3.4,3
+Priority (final),Normal,612,451,73.7,392,64.1,133,1.6,8.6,4.5,14
+Priority (final),High,263,202,76.8,169,64.3,56,1.3,7.4,3.9,8
+Priority (final),Low,234,163,69.7,147,62.8,56,2.0,10.3,5.4,3
+Priority (final),Urgent,91,84,92.3,72,79.1,11,0.7,3.6,1.6,2
+Priority (initial),Normal,613,448,73.1,387,63.1,137,1.6,8.7,4.7,14
+Priority (initial),High,254,197,77.6,167,65.7,51,1.3,7.5,3.5,8
+Priority (initial),Low,245,174,71.0,157,64.1,57,1.9,9.7,4.8,3
+Priority (initial),Urgent,88,81,92.0,69,78.4,11,0.6,3.6,1.7,2
+Region,South,426,320,75.1,275,64.6,98,1.5,7.7,4.4,13
+Region,West,304,222,73.0,200,65.8,61,1.6,9.5,6.0,8
+Region,Midwest,251,190,75.7,162,64.5,49,1.5,9.0,3.8,5
+Region,Northeast,219,168,76.7,143,65.3,48,1.4,8.1,3.5,1
+Team,Frontline,655,571,87.2,525,80.2,65,1.0,4.6,3.3,8
+Team,Integrations,340,147,43.2,84,24.7,175,4.7,17.1,22.5,14
+Team,Billing,205,182,88.8,171,83.4,16,0.8,4.4,2.4,5

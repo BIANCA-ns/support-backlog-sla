@@ -1,0 +1,5 @@
+team,resolved_tickets,mean_h_resolved_only,median_h_resolved_only,p90_h_resolved_only,median_h_with_open,p90_h_with_open
+All teams,944,16.9,4.1,52.1,8.5,
+Frontline,590,11.5,3.3,25.7,3.9,75.3
+Billing,189,11.1,2.4,23.3,3.0,75.0
+Integrations,165,42.9,22.5,121.2,120.2,

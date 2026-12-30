@@ -1,0 +1,7 @@
+team,shift,start_hour,end_hour,agents
+Frontline,Early,8,16,2
+Frontline,Late,12,20,3
+Billing,Early,8,16,1
+Billing,Late,12,20,1
+Integrations,Early,8,16,1
+Integrations,Late,12,20,2

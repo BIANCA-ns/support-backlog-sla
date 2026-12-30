@@ -1,0 +1,4 @@
+ord,rule,met,eligible
+1,Headline: all tickets received,900,1200
+2,Tickets with an observed response only,900,1184
+3,Calendar hours instead of business hours,752,1200
